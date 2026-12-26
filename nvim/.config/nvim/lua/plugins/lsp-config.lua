@@ -3,6 +3,20 @@ return {
     "williamboman/mason.nvim",
     config = function()
       require("mason").setup()
+      local mr = require("mason-registry")
+      local function ensure_installed(name)
+        local ok, pkg = pcall(mr.get_package, name)
+        if ok and not pkg:is_installed() then
+          pkg:install()
+        end
+      end
+      if mr.refresh then
+        mr.refresh(function()
+          ensure_installed("tree-sitter-cli")
+        end)
+      else
+        ensure_installed("tree-sitter-cli")
+      end
     end,
   },
   {
