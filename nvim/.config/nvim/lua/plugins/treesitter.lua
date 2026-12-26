@@ -1,14 +1,13 @@
 return {
   "nvim-treesitter/nvim-treesitter",
+  branch = "main",
+  lazy = false,
   build = ":TSUpdate",
   config = function()
-    local configs = require("nvim-treesitter.configs")
-
-    configs.setup({
-      auto_install = true,
-      sync_install = false,
-      highlight = { enable = true },
-      indent = { enable = true },
+    vim.api.nvim_create_autocmd("FileType", {
+      callback = function(ev)
+        pcall(vim.treesitter.start, ev.buf)
+      end,
     })
   end,
 }
